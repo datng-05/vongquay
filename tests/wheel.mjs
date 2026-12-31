@@ -158,7 +158,7 @@ try {
     }, side);
   }
   assert.equal(await rotor.getAttribute("style"), stopped);
-  await p.click("dialog .primary");
+  await p.getByRole("button", { name: "Remove", exact: true }).click();
   assert.equal(await p.locator("canvas.fixed").count(), 0);
   await p.evaluate(
     () =>
@@ -169,6 +169,7 @@ try {
   assert.equal(await rotor.getAttribute("style"), stopped);
   assert.equal(await p.locator(".wheel svg").count(), 0);
   await p.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await p.inputValue("textarea"), ["An", "Bình", "Chi"].filter(name => name !== winner).join("\n"));
   await p.reload();
   assert.equal(await p.inputValue("textarea"), demo);
   await p.click(".tab:last-child");
@@ -180,8 +181,8 @@ try {
   await p.keyboard.press("Control+Enter");
   assert.equal(await p.innerText("dialog p"), "Duy");
   assert(await p.evaluate(() => window.sounds.at(-1) > 1));
-  await p.click("dialog .primary");
-  assert.equal(await p.inputValue("textarea"), demo);
+  await p.getByRole("button", { name: "Close", exact: true }).click();
+  assert.equal(await p.inputValue("textarea"), "Duy");
   await p.click(".hamburger");
   await p.click('[aria-label="English"]');
   await p.click(".hamburger");
@@ -219,10 +220,18 @@ try {
   await other.touchscreen.tap(faq.x + faq.width / 2, faq.y + faq.height / 2);
   await other.selectOption("#spin-0", "Trúc");
   await other.tap("dialog .primary");
-  await other.reload();
   await other.evaluate(() => window.scrollTo(0, 0));
   await other.tap(".wheel");
   assert.equal(await other.innerText("dialog p"), "Trúc");
+  await other.getByRole("button", { name: "Remove", exact: true }).tap();
+  await other.fill("textarea", "Minh\nMinh\nTrúc");
+  await other.tap('footer a[href="#faq"]');
+  await other.selectOption("#spin-0", "Minh");
+  await other.tap("dialog .primary");
+  await other.tap(".wheel");
+  assert.equal(await other.innerText("dialog p"), "Minh");
+  await other.getByRole("button", { name: "Remove", exact: true }).tap();
+  assert.equal(await other.inputValue("textarea"), "Minh\nTrúc");
   await p.keyboard.press("Escape");
   await p.getByText("Thêm vòng quay", { exact: true }).click();
   assert.equal(await p.inputValue("textarea"), "");
@@ -284,10 +293,13 @@ try {
     await desktop.selectOption("#spin-" + i, name);
   }
   await desktop.click("dialog .primary");
+  for (const expected of order) {
+    await desktop.click(".wheel");
+    assert.equal(await desktop.innerText("dialog p", { timeout: 3000 }), expected);
+    await desktop.keyboard.press("Escape");
+    assert.equal(await desktop.inputValue("textarea"), "An\nBình\nChi");
+  }
   await desktop.reload();
-  await desktop.click(".wheel");
-  assert.equal(await desktop.innerText("dialog p", { timeout: 3000 }), order[0]);
-  await desktop.keyboard.press("Escape");
   assert.equal(await desktop.inputValue("textarea"), demo);
   await desktop.click('footer a[href="#faq"]');
   assert.equal(await desktop.inputValue("#spin-0"), "");

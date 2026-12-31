@@ -127,7 +127,7 @@ function Confetti() {
   );
 }
 
-export default function WinnerModal({ name, color, close, vi }) {
+export default function WinnerModal({ name, color, close, remove, vi }) {
   const title = vi ? "Người chiến thắng!" : "We have a winner!";
   const [r, g, b] = color
     .slice(1)
@@ -141,8 +141,11 @@ export default function WinnerModal({ name, color, close, vi }) {
         <h2 style={{ backgroundColor: color, color: ink }}>{title}</h2>
         <p>{name}</p>
         <div className="flex justify-end gap-2 p-2">
-          <button className="primary" onClick={close}>
+          <button className="btn" onClick={close}>
             {vi ? "Đóng" : "Close"}
+          </button>
+          <button className="primary" onClick={remove}>
+            {vi ? "Loại tên này" : "Remove"}
           </button>
         </div>
       </Dialog>

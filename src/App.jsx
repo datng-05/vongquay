@@ -46,6 +46,9 @@ function load() {
     data.active = data.wheels.length;
     data.wheels.push(blank(shared));
     history.replaceState(null, "", location.pathname + location.search);
+  } else {
+    data.wheels[data.active].text = sample;
+    data.wheels[data.active].testQueue = [];
   }
   return data;
 }
@@ -298,9 +301,14 @@ export default function App() {
         <WinnerModal
           name={wheelNames[winner]}
           color={segmentColor(winner, names.length, wheel.colors)}
+          remove={() => {
+            const index = names.indexOf(wheelNames[winner]);
+            update({ text: names.filter((_, i) => i !== index).join("\n") });
+            control.stopApplause();
+            setWinner(null);
+          }}
           close={() => {
             control.stopApplause();
-            update({ text: sample, testQueue: [] });
             setWinner(null);
           }}
           vi={vi}
