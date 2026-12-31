@@ -1,0 +1,5 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="save">
+<path id="Vector" d="M3 1H12L15 4V13C15 14.3333 14.3333 15 13 15H3C1.66667 15 1 14.3333 1 13V3C1 1.66667 1.66667 1 3 1ZM4 3V7H12V3H4ZM8 9C7.46957 9 6.96086 9.21071 6.58579 9.58579C6.21071 9.96086 6 10.4696 6 11C6 11.5304 6.21071 12.0391 6.58579 12.4142C6.96086 12.7893 7.46957 13 8 13C8.53043 13 9.03914 12.7893 9.41421 12.4142C9.78929 12.0391 10 11.5304 10 11C10 10.4696 9.78929 9.96086 9.41421 9.58579C9.03914 9.21071 8.53043 9 8 9Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</svg>

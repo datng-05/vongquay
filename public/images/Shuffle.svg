@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="shuffle" clip-path="url(#clip0_0_51)">
+<path id="Vector" d="M0 3H3L13 12V10L16 13L13 16V14H12L2 5H0V3ZM0 12H2L5 9L7 11L3 14H0V12ZM8 5L12 2H13V0L16 3L13 6V4H12L9 7L8 5Z" fill-rule="evenodd" clip-rule="evenodd" fill="#4643B9"/>
+</g>
+<defs>
+<clipPath id="clip0_0_51">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

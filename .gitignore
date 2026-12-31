@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-phone/
+.vercel/
+.netlify/
+*.local
+.env
+.env.*
+!.env.example
+__pycache__/
+*.log
+
